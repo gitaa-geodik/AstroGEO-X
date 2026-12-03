@@ -1,0 +1,813 @@
+/* ============================================================================
+   AstroGEO - Komponen HUD Futuristik (mengacu pada desain_scrath.pdf)
+   ============================================================================ */
+
+/* --- 1. NAVBAR HUD STICKY --- */
+.hud-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(3, 10, 28, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.18);
+}
+
+.hud-navbar__inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.hud-brand__svg {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.hud-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.hud-nav-btn {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: rgba(10, 42, 107, 0.45);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  min-height: 38px;
+}
+
+.hud-nav-btn:hover {
+  color: #ffffff;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+.hud-nav-btn.is-active {
+  color: #021226;
+  background: linear-gradient(135deg, #b8f5ff 0%, #00f0ff 60%, #1e90ff 100%);
+  border-color: #ffffff;
+  box-shadow: var(--glow-cyan);
+}
+
+.hud-nav-btn--teacher {
+  border-color: rgba(255, 213, 74, 0.65);
+  color: var(--accent-gold);
+}
+
+.hud-nav-btn--teacher.is-active {
+  background: linear-gradient(135deg, #fff1b8 0%, #ffd54a 70%, #ff7a1a 100%);
+  color: #1c1000;
+}
+
+.hud-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* --- 2. BAR PROGRES GAMIFIKASI HUD --- */
+.hud-progress-bar-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.35rem 1rem 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(0, 212, 255, 0.16);
+}
+
+.hud-progress-track-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 260px;
+}
+
+.hud-progress-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--neon-cyan);
+  white-space: nowrap;
+}
+
+.hud-progress-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(4, 16, 46, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan), var(--accent-gold));
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+  transition: width 0.45s ease;
+}
+
+.hud-badges-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hud-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 42, 107, 0.5);
+  color: var(--text-muted);
+  transition: all 0.25s ease;
+}
+
+.hud-badge-pill.is-unlocked {
+  border-color: var(--accent-gold);
+  background: rgba(255, 213, 74, 0.16);
+  color: var(--accent-gold);
+  box-shadow: 0 0 10px rgba(255, 213, 74, 0.35);
+}
+
+/* --- 3. BINGKAI HUD LUAR (SUDUT DIAGONAL & GARIS MIRING) --- */
+.main-shell {
+  max-width: 1180px;
+  margin: 1rem auto 2.5rem;
+  padding: 0 0.85rem;
+}
+
+.hud-outer-frame {
+  position: relative;
+  padding: 1.4rem 1.2rem;
+  border: 2px solid var(--neon-cyan-soft);
+  border-radius: 18px;
+  background: rgba(3, 12, 34, 0.48);
+  box-shadow:
+    inset 0 0 22px rgba(0, 212, 255, 0.14),
+    0 0 20px rgba(0, 212, 255, 0.26);
+  clip-path: polygon(
+    22px 0%, calc(100% - 22px) 0%,
+    100% 22px, 100% calc(100% - 22px),
+    calc(100% - 22px) 100%, 22px 100%,
+    0% calc(100% - 22px), 0% 22px
+  );
+}
+
+/* Ornamen garis miring (stripe) pojok kanan atas & kiri bawah seperti referensi */
+.hud-stripe-top-right,
+.hud-stripe-bottom-left {
+  position: relative;
+  height: 14px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.hud-stripe-top-right {
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.hud-stripe-bottom-left {
+  justify-content: flex-start;
+  margin-top: 0.9rem;
+}
+
+.hud-stripes {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid rgba(0, 240, 255, 0.65);
+  background: rgba(0, 212, 255, 0.14);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.hud-stripes span {
+  display: block;
+  width: 8px;
+  height: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #00f0ff 100%);
+  transform: skewX(-28deg);
+  border-radius: 1px;
+}
+
+/* --- 4. PANEL KONTEN TECH DENGAN SIRKUIT & GLASSMORPHISM --- */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 42, 107, 0.86) 0%,
+    rgba(11, 92, 138, 0.82) 52%,
+    rgba(14, 124, 154, 0.8) 100%
+  );
+  border: 1.5px solid rgba(0, 240, 255, 0.75);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.35rem;
+  box-shadow:
+    inset 0 0 28px rgba(0, 240, 255, 0.14),
+    0 0 18px rgba(0, 212, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Lapisan gelap ekstra di balik teks agar kontras tetap tinggi */
+.hud-panel--readable {
+  background: linear-gradient(
+    160deg,
+    rgba(6, 22, 62, 0.92) 0%,
+    rgba(9, 52, 92, 0.88) 55%,
+    rgba(10, 74, 102, 0.88) 100%
+  );
+}
+
+/* Ornamen sirkuit dan titik neon di sisi panel */
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 52px;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.65);
+  pointer-events: none;
+}
+
+.hud-panel::before {
+  left: -4px;
+  top: 28px;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+}
+
+.hud-panel::after {
+  right: -4px;
+  bottom: 28px;
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+}
+
+.hud-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+/* --- 5. TOMBOL BERGAYA DESAIN REFERENSI --- */
+.btn-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+
+/* Tombol LANJUT (panah ke kanan) & KEMBALI (panah ke kiri) */
+.btn-hud-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 146px;
+  min-height: 46px;
+  padding: 0.6rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 40, 90, 0.85);
+  background: linear-gradient(180deg, #9befff 0%, #3ec8ff 45%, #1685d8 100%);
+  border: 2px solid #ffffff;
+  box-shadow: var(--glow-cyan);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-hud-arrow--next {
+  clip-path: polygon(0% 10%, 84% 10%, 100% 50%, 84% 90%, 0% 90%, 8% 50%);
+  padding-right: 2.1rem;
+  padding-left: 1.5rem;
+}
+
+.btn-hud-arrow--prev {
+  clip-path: polygon(16% 10%, 100% 10%, 92% 50%, 100% 90%, 16% 90%, 0% 50%);
+  padding-left: 2.1rem;
+  padding-right: 1.5rem;
+}
+
+.btn-hud-arrow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: var(--glow-cyan-strong);
+}
+
+/* Tombol RUMAH (pill membulat dengan ikon rumah) */
+.btn-hud-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.55rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 40, 90, 0.85);
+  background: linear-gradient(180deg, #baf7ff 0%, #48cfff 50%, #1685d8 100%);
+  border: 2px solid #ffffff;
+  box-shadow: var(--glow-cyan);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hud-home:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-cyan-strong);
+}
+
+/* Tombol MULAI (hero pill dengan ikon play & animasi pulse) */
+.btn-hud-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 2rem 0.65rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(16, 128, 200, 0.85) 0%, rgba(10, 56, 125, 0.92) 100%);
+  border: 2px solid var(--neon-cyan);
+  cursor: pointer;
+  animation: pulseNeon 2.6s ease-in-out infinite;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-hud-start:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.9) 0%, rgba(30, 144, 255, 0.95) 100%);
+  transform: scale(1.04);
+}
+
+.btn-hud-start__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: radial-gradient(circle at 35% 35%, #b8f5ff, #00a8ff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.85);
+}
+
+/* Tombol Ikon Tambahan: REFERENSI (kotak membulat) & SUARA (heksagon) */
+.btn-hud-ref {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 68px;
+  height: 48px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(184, 245, 255, 0.28), rgba(22, 133, 216, 0.55));
+  border: 1.5px solid #b8f5ff;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hud-ref span,
+.btn-hud-sound span {
+  font-family: var(--font-display);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.btn-hud-sound {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 62px;
+  height: 50px;
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(184, 245, 255, 0.35), rgba(22, 133, 216, 0.68));
+  clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+  filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.65));
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-hud-sound.is-muted {
+  background: linear-gradient(180deg, rgba(160, 175, 195, 0.25), rgba(40, 60, 90, 0.7));
+  filter: drop-shadow(0 0 3px rgba(255, 122, 26, 0.45));
+}
+
+.btn-hud-ref:hover,
+.btn-hud-sound:hover {
+  transform: translateY(-2px);
+}
+
+/* Tombol Aksi Umum (Neon Solid / Outline) */
+.btn-neon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--neon-cyan);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(30, 144, 255, 0.45));
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.48), rgba(30, 144, 255, 0.72));
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-1px);
+}
+
+.btn-neon--primary {
+  background: linear-gradient(135deg, #00f0ff 0%, #1e90ff 100%);
+  color: #021226;
+  border-color: #ffffff;
+}
+
+.btn-neon--primary:hover {
+  color: #021226;
+  filter: brightness(1.08);
+}
+
+.btn-neon--orange {
+  border-color: var(--accent-orange);
+  background: linear-gradient(135deg, rgba(255, 122, 26, 0.25), rgba(224, 32, 32, 0.35));
+  box-shadow: var(--glow-orange);
+}
+
+.btn-neon--gold {
+  border-color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(255, 213, 74, 0.25), rgba(255, 122, 26, 0.3));
+  color: #fff8dc;
+}
+
+.btn-neon--danger {
+  border-color: var(--accent-red);
+  background: rgba(224, 32, 32, 0.24);
+  color: #ffd6d6;
+}
+
+.btn-neon--sm {
+  min-height: 34px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+}
+
+/* --- 6. KARTU MENU BERGAYA IKON KELUAR DARI BINGKAI --- */
+.flow-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1.25rem;
+  margin-top: 2.3rem;
+}
+
+.menu-pop-card {
+  position: relative;
+  padding: 2.6rem 1.15rem 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(10, 42, 107, 0.85), rgba(11, 92, 138, 0.75));
+  border: 2px solid var(--neon-cyan-soft);
+  box-shadow: var(--glow-cyan);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-pop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--glow-cyan-strong);
+}
+
+.menu-pop-card--orange {
+  border-color: var(--accent-orange);
+  box-shadow: var(--glow-orange);
+}
+
+.menu-pop-card--magenta {
+  border-color: var(--accent-magenta);
+  box-shadow: var(--glow-magenta);
+}
+
+.menu-pop-card__icon-wrap {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(11, 92, 138, 0.96), rgba(3, 14, 42, 0.98));
+  border: 2px solid currentColor;
+  box-shadow: 0 0 18px currentColor;
+}
+
+.menu-pop-card--orange .menu-pop-card__icon-wrap { color: var(--accent-orange); }
+.menu-pop-card--cyan .menu-pop-card__icon-wrap { color: var(--neon-cyan); }
+.menu-pop-card--magenta .menu-pop-card__icon-wrap { color: var(--accent-gold); }
+
+.menu-pop-card__step {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.35rem;
+}
+
+.menu-pop-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.menu-pop-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --- 7. KOTAK DUA KOLOM DASHED NEON ("KARAKTERISTIK" & "CIRI KHAS") --- */
+.dashed-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.dashed-neon-box {
+  border: 2px dashed var(--neon-cyan);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  background: rgba(4, 18, 52, 0.72);
+  box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.12);
+}
+
+.dashed-neon-box--orange {
+  border-color: var(--accent-orange);
+}
+
+.dashed-neon-box__title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 0.6rem;
+}
+
+.dashed-neon-box--orange .dashed-neon-box__title {
+  color: var(--accent-gold);
+}
+
+/* --- 8. KOTAK FAKTA SERU --- */
+.fun-fact-box {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--accent-gold);
+  background: linear-gradient(135deg, rgba(255, 213, 74, 0.14), rgba(255, 122, 26, 0.12));
+  box-shadow: 0 0 14px rgba(255, 213, 74, 0.18);
+}
+
+.fun-fact-box__badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: #1c1000;
+  margin-bottom: 0.45rem;
+}
+
+/* --- 9. MODAL & TOAST --- */
+.hud-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(1, 5, 16, 0.84);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.hud-modal-backdrop.is-open {
+  display: flex;
+}
+
+.hud-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #061844 0%, #0a3c6c 100%);
+  border: 2px solid var(--neon-cyan);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--glow-cyan-strong);
+}
+
+.hud-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.hud-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  background: rgba(224, 32, 32, 0.25);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.hud-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1500;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--neon-cyan);
+  background: rgba(4, 18, 52, 0.96);
+  color: #ffffff;
+  font-size: 0.9rem;
+  box-shadow: var(--glow-cyan);
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.hud-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --- 10. FORM INPUT SCI-FI --- */
+.hud-field {
+  margin-bottom: 0.95rem;
+}
+
+.hud-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--neon-ice);
+  margin-bottom: 0.35rem;
+}
+
+.hud-input,
+.hud-select,
+.hud-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(0, 212, 255, 0.5);
+  background: rgba(2, 10, 30, 0.86);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.hud-input:focus,
+.hud-select:focus,
+.hud-textarea:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+/* Footer */
+.hud-footer {
+  max-width: 1180px;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(0, 212, 255, 0.25);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 820px) {
+  .flow-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 2.3rem;
+  }
+  .dashed-duo-grid {
+    grid-template-columns: 1fr;
+  }
+  .hud-outer-frame {
+    padding: 1rem 0.75rem;
+    clip-path: polygon(
+      14px 0%, calc(100% - 14px) 0%,
+      100% 14px, 100% calc(100% - 14px),
+      calc(100% - 14px) 100%, 14px 100%,
+      0% calc(100% - 14px), 0% 14px
+    );
+  }
+  .hud-panel {
+    padding: 1.1rem 0.9rem;
+  }
+}
